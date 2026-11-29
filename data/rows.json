@@ -1,0 +1,318 @@
+{
+  "boundary": 261359,
+  "shift": 230400,
+  "rows": [
+    {
+      "a": 0,
+      "onset": 1,
+      "period": 2,
+      "sorted_onset": 1,
+      "sorted_period": 2,
+      "byte_offset": 0
+    },
+    {
+      "a": 1,
+      "onset": 3,
+      "period": 1,
+      "sorted_onset": 3,
+      "sorted_period": 1,
+      "byte_offset": 3
+    },
+    {
+      "a": 2,
+      "onset": 9,
+      "period": 4,
+      "sorted_onset": 7,
+      "sorted_period": 4,
+      "byte_offset": 7
+    },
+    {
+      "a": 3,
+      "onset": 10,
+      "period": 4,
+      "sorted_onset": 9,
+      "sorted_period": 4,
+      "byte_offset": 20
+    },
+    {
+      "a": 4,
+      "onset": 10,
+      "period": 8,
+      "sorted_onset": 9,
+      "sorted_period": 8,
+      "byte_offset": 34
+    },
+    {
+      "a": 5,
+      "onset": 20,
+      "period": 8,
+      "sorted_onset": 18,
+      "sorted_period": 8,
+      "byte_offset": 52
+    },
+    {
+      "a": 6,
+      "onset": 17,
+      "period": 8,
+      "sorted_onset": 13,
+      "sorted_period": 8,
+      "byte_offset": 80
+    },
+    {
+      "a": 7,
+      "onset": 20,
+      "period": 4,
+      "sorted_onset": 18,
+      "sorted_period": 4,
+      "byte_offset": 105
+    },
+    {
+      "a": 8,
+      "onset": 22,
+      "period": 8,
+      "sorted_onset": 18,
+      "sorted_period": 8,
+      "byte_offset": 129
+    },
+    {
+      "a": 9,
+      "onset": 20,
+      "period": 10,
+      "sorted_onset": 15,
+      "sorted_period": 10,
+      "byte_offset": 159
+    },
+    {
+      "a": 10,
+      "onset": 18,
+      "period": 160,
+      "sorted_onset": 12,
+      "sorted_period": 160,
+      "byte_offset": 189
+    },
+    {
+      "a": 11,
+      "onset": 336,
+      "period": 160,
+      "sorted_onset": 331,
+      "sorted_period": 160,
+      "byte_offset": 367
+    },
+    {
+      "a": 12,
+      "onset": 669,
+      "period": 160,
+      "sorted_onset": 663,
+      "sorted_period": 160,
+      "byte_offset": 863
+    },
+    {
+      "a": 13,
+      "onset": 703,
+      "period": 160,
+      "sorted_onset": 696,
+      "sorted_period": 160,
+      "byte_offset": 1692
+    },
+    {
+      "a": 14,
+      "onset": 867,
+      "period": 160,
+      "sorted_onset": 861,
+      "sorted_period": 160,
+      "byte_offset": 2555
+    },
+    {
+      "a": 15,
+      "onset": 1024,
+      "period": 160,
+      "sorted_onset": 1016,
+      "sorted_period": 160,
+      "byte_offset": 3582
+    },
+    {
+      "a": 16,
+      "onset": 1083,
+      "period": 160,
+      "sorted_onset": 1075,
+      "sorted_period": 160,
+      "byte_offset": 4766
+    },
+    {
+      "a": 17,
+      "onset": 1204,
+      "period": 160,
+      "sorted_onset": 1195,
+      "sorted_period": 160,
+      "byte_offset": 6009
+    },
+    {
+      "a": 18,
+      "onset": 1409,
+      "period": 160,
+      "sorted_onset": 1400,
+      "sorted_period": 160,
+      "byte_offset": 7373
+    },
+    {
+      "a": 19,
+      "onset": 2195,
+      "period": 160,
+      "sorted_onset": 2185,
+      "sorted_period": 160,
+      "byte_offset": 8942
+    },
+    {
+      "a": 20,
+      "onset": 2505,
+      "period": 320,
+      "sorted_onset": 2495,
+      "sorted_period": 320,
+      "byte_offset": 11297
+    },
+    {
+      "a": 21,
+      "onset": 2653,
+      "period": 320,
+      "sorted_onset": 2643,
+      "sorted_period": 320,
+      "byte_offset": 14122
+    },
+    {
+      "a": 22,
+      "onset": 2952,
+      "period": 320,
+      "sorted_onset": 2942,
+      "sorted_period": 320,
+      "byte_offset": 17095
+    },
+    {
+      "a": 23,
+      "onset": 3288,
+      "period": 320,
+      "sorted_onset": 3276,
+      "sorted_period": 320,
+      "byte_offset": 20367
+    },
+    {
+      "a": 24,
+      "onset": 3723,
+      "period": 320,
+      "sorted_onset": 3711,
+      "sorted_period": 320,
+      "byte_offset": 23975
+    },
+    {
+      "a": 25,
+      "onset": 4338,
+      "period": 320,
+      "sorted_onset": 4325,
+      "sorted_period": 320,
+      "byte_offset": 28018
+    },
+    {
+      "a": 26,
+      "onset": 4509,
+      "period": 640,
+      "sorted_onset": 4496,
+      "sorted_period": 640,
+      "byte_offset": 32676
+    },
+    {
+      "a": 27,
+      "onset": 4849,
+      "period": 1920,
+      "sorted_onset": 4838,
+      "sorted_period": 1920,
+      "byte_offset": 37825
+    },
+    {
+      "a": 28,
+      "onset": 5222,
+      "period": 3840,
+      "sorted_onset": 5208,
+      "sorted_period": 3840,
+      "byte_offset": 44594
+    },
+    {
+      "a": 29,
+      "onset": 6081,
+      "period": 3840,
+      "sorted_onset": 6066,
+      "sorted_period": 3840,
+      "byte_offset": 53656
+    },
+    {
+      "a": 30,
+      "onset": 9448,
+      "period": 3840,
+      "sorted_onset": 9433,
+      "sorted_period": 3840,
+      "byte_offset": 63577
+    },
+    {
+      "a": 31,
+      "onset": 11306,
+      "period": 3840,
+      "sorted_onset": 11292,
+      "sorted_period": 3840,
+      "byte_offset": 76865
+    },
+    {
+      "a": 32,
+      "onset": 11409,
+      "period": 3840,
+      "sorted_onset": 11393,
+      "sorted_period": 3840,
+      "byte_offset": 92011
+    },
+    {
+      "a": 33,
+      "onset": 31512,
+      "period": 3840,
+      "sorted_onset": 31498,
+      "sorted_period": 3840,
+      "byte_offset": 107260
+    },
+    {
+      "a": 34,
+      "onset": 32247,
+      "period": 3840,
+      "sorted_onset": 32230,
+      "sorted_period": 3840,
+      "byte_offset": 142612
+    },
+    {
+      "a": 35,
+      "onset": 51320,
+      "period": 46080,
+      "sorted_onset": 51308,
+      "sorted_period": 46080,
+      "byte_offset": 178699
+    },
+    {
+      "a": 36,
+      "onset": 52519,
+      "period": 46080,
+      "sorted_onset": 52501,
+      "sorted_period": 46080,
+      "byte_offset": 276099
+    },
+    {
+      "a": 37,
+      "onset": 261199,
+      "period": 230400,
+      "sorted_onset": 261180,
+      "sorted_period": 230400,
+      "byte_offset": 374698
+    },
+    {
+      "a": 38,
+      "onset": 261359,
+      "period": 230400,
+      "sorted_onset": 261340,
+      "sorted_period": 230400,
+      "byte_offset": 866297
+    }
+  ]
+}

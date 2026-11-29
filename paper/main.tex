@@ -1,0 +1,138 @@
+\documentclass[a4paper,11pt]{article}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern,amsmath,amssymb,amsthm,booktabs,tikz,geometry}
+\geometry{left=23mm,right=23mm,top=19mm,bottom=21mm}
+\usepackage{hyperref}
+\definecolor{ink}{HTML}{075A59}
+\definecolor{pale}{HTML}{E6F3EF}
+\definecolor{brick}{HTML}{A74624}
+\hypersetup{colorlinks=true,allcolors=ink,pdftitle={Exact losing-partner periods in three-heap Nim with one pass},pdfauthor={Yusuke Saito}}
+\newtheorem*{theorem}{Theorem}
+\newtheorem*{lemma}{Certificate lemma}
+\DeclareMathOperator{\mex}{mex}
+\newcommand{\xor}{\mathbin\oplus}
+\raggedbottom
+\begin{document}
+\begin{center}
+{\LARGE\bfseries Exact losing-partner periods in\\[2pt]three-heap Nim with one pass\par}
+\vspace{7pt}{\large Yusuke Saito}\par\vspace{3pt}30 November 2026
+\end{center}
+\begin{abstract}
+Fix heap sizes $a,b$ and let $F_a(b)$ be the unique size of a third heap that makes the position losing with the shared pass still available. We determine the least eventual period of $F_a(b)-b$ and its exact starting index for all $0\le a\le38$. The periods for $a=12,13,14$ are all 160, starting respectively at $b=669,703,867$. At $a=37,38$ the least period is 230,400. A finite equality between the complete sets of earlier row values proves a translation law at every later index. Testing the certified period block then gives minimality.
+\end{abstract}
+
+\section{Exact periods and starting indices}
+Write $D_a(b)=F_a(b)-b$. A positive integer $p$ is an eventual period if $D_a(b+p)=D_a(b)$ for every sufficiently large $b$. For its \emph{least} such $p$, let $s$ be the least nonnegative index from which that equality holds without exception.
+\begin{theorem}
+The triples $(a,s,p)$ for the full partner sequence with $0\le a\le38$ are as follows.
+\end{theorem}
+\begin{center}
+\begin{tabular}{@{}rrr@{\hspace{11mm}}rrr@{\hspace{11mm}}rrr@{}}
+\toprule
+$a$&$s$&$p$&$a$&$s$&$p$&$a$&$s$&$p$\\
+\midrule
+0&1&2&13&703&160&26&4,509&640\\
+1&3&1&14&867&160&27&4,849&1,920\\
+2&9&4&15&1,024&160&28&5,222&3,840\\
+3&10&4&16&1,083&160&29&6,081&3,840\\
+4&10&8&17&1,204&160&30&9,448&3,840\\
+5&20&8&18&1,409&160&31&11,306&3,840\\
+6&17&8&19&2,195&160&32&11,409&3,840\\
+7&20&4&20&2,505&320&33&31,512&3,840\\
+8&22&8&21&2,653&320&34&32,247&3,840\\
+9&20&10&22&2,952&320&35&51,320&46,080\\
+10&18&160&23&3,288&320&36&52,519&46,080\\
+11&336&160&24&3,723&320&37&261,199&230,400\\
+12&669&160&25&4,338&320&38&261,359&230,400\\
+\bottomrule
+\end{tabular}
+\end{center}
+The row gives a decision for all $b,c$, regardless of their relative sizes. For a sorted triple $(a,b,c)$ with $a\le b\le c$, the test is simply $c=F_a(b)$. This covers every position with a heap of at most 38 stones. Discarding negative offsets changes the sequence whose starting index is measured. For instance, record a blank whenever $F_a(b)<b$ and consider $b\ge a$. The onsets for $a=12,13,14$ are then $663,696,861$.
+
+\newpage
+\section{How the game gives a row recursion}
+On each turn a player reduces one heap by a positive amount. Either player may instead spend the shared pass while at least one stone remains. After a pass, ordinary normal-play Nim remains. A player who has no move loses. Call a position losing if the player whose turn it is loses against perfect play.
+
+Define $U_a(b)=\{F_a(j):0\le j<b\}$. Set $F_0(0)=0$ and compute
+\begin{equation}
+ F_a(b)=\mex\bigl(U_a(b)\cup\{F_i(b):0\le i<a\}\cup\{a\xor b\}\bigr),
+ \qquad (a,b)\ne(0,0).
+ \label{eq:mex}
+\end{equation}
+Here $a\xor b$ is bitwise exclusive-or, and $\mex$ is the least nonnegative integer outside a finite set. At the origin the pass is unavailable in the empty position, accounting for the special initial value.
+
+\paragraph{Justification.}
+Induct on $a+b$. A reduction of either of the first two heaps leads to a losing position precisely when its known partner equals $c$. With some stone present, passing leads to an ordinary Nim loss precisely when $a\xor b\xor c=0$. These choices rule out exactly the values on the right-hand side of \eqref{eq:mex}. Each $c$ smaller than the mex is ruled out and gives a winning move. At the mex all smaller third heaps are winning for the next player, and neither reducing a different heap nor passing reaches a loss. Hence the mex gives a loss. Every larger $c$ can move to the mex by reducing the third heap. For $a=b=0$, every positive $c$ can move to the empty position. This proves the partner is unique. The same recursion computes the two-heap Sprague--Grundy value with the pass unused, as follows also from Hirsch's Nimber Extension Rule \cite{hirsch}.
+
+\paragraph{Example.}
+At $a=b=1$, the earlier partners are both 2 and the XOR exclusion is 0. The mex is 1, so $(1,1,1)$ loses. At $a=12$, the last failure of $F_{12}(b+160)=F_{12}(b)+160$ occurs at $b=668$. Indeed, $F_{12}(668)=662$ and $F_{12}(828)=821$. From $b=669$ onward the equality holds.
+
+\begin{center}
+\begin{tikzpicture}[x=1.48mm,y=1cm]
+\fill[pale] (39,0.08) rectangle (70,.63);
+\draw[ink,line width=.5pt] (0,.08)--(70,.08);
+\foreach \x in {0,10,20,30,40,50,60,70}{
+  \draw (\x,.08)--(\x,-.01);
+  \pgfmathtruncatemacro{\lab}{630+\x}
+  \node[below,font=\footnotesize] at (\x,-.02){\lab};}
+\foreach \x in {0,5,6,7,12,13,14,18,20,25,27,31,32,38}
+  {\draw[brick,line width=1.15pt] (\x,.10)--(\x,.48);}
+\draw[ink,thin] (39,.08)--(39,.72);
+\node[above,ink,font=\footnotesize] at (53,.68){certified tail from 669};
+\end{tikzpicture}\par
+\small Figure 1. Each vertical stroke marks a failure of the 160-step shift for row 12 at an index $b$ between 630 and 700. Section 3 proves there are no later failures.
+\end{center}
+
+\newpage
+\section{Certifying the infinite tail}
+For a positive integer $Q$ and a set $S$ of nonnegative integers define
+\[
+ T_Q(S)=\{0,\ldots,Q-1\}\cup\{Q+s:s\in S\}.
+\]
+The row's set $U_a(b)$ includes all earlier values, however far to the right of $b$ an earlier partner may lie. This is the information the mex actually uses. Comparing two observed blocks of outputs leaves part of the mex input undetermined.
+
+\begin{lemma}
+Suppose $B\ge1$ and $Q$ is a multiple of a power of two larger than $A$. If
+\begin{equation}
+ U_a(B+Q)=T_Q(U_a(B))\quad\text{for every }0\le a\le A,
+ \label{eq:seed}
+\end{equation}
+then $F_a(b+Q)=F_a(b)+Q$ for all $b\ge B$ and $0\le a\le A$.
+\end{lemma}
+
+\begin{proof}
+Induct on $b$ from $B$, maintaining the analogue of \eqref{eq:seed} at $b$. At each fixed $b$ process $a=0,\ldots,A$ in increasing order. The earlier row values at $b+Q$ are the earlier row values at $b$ plus $Q$. Since XOR with $a$ changes only bits below the chosen power of two, $a\xor(b+Q)=(a\xor b)+Q$. The entire forbidden set at $b+Q$ is therefore $T_Q$ of the forbidden set at $b$. Its least excluded integer is larger by exactly $Q$. This proves the required identity for row $a$. Inserting the new values into the two row histories gives the history identity at $b+1$.
+\end{proof}
+
+\paragraph{Finite part.}
+Use $A=38$, $B=261{,}359$ and $Q=230{,}400=64\cdot3{,}600$. Compute the mex rows through index $B+Q-1=491{,}758$, and compare the two sets in \eqref{eq:seed} at every row. All 39 comparisons succeed. This proves a common shift on the whole tail. The table on page 1 then follows using the minimality test below. The \href{https://github.com/retortpasta/nim-single-pass-periods}{public repository} provides the exact verifier and encoded row data.
+
+\paragraph{Minimality and the first valid index.}
+On a given row form the length-$Q$ word $w_i=D_a(B+i)$, $0\le i<Q$. An integer $r>0$ is an eventual period exactly when rotation by $r$ fixes this cyclic word. Indeed the tail realizes every residue class infinitely often. Conversely a rotation preserving $w$ gives an identity on the whole tail. Its least positive rotation $p$ divides $Q$ since the stabilizing rotations form a subgroup of $\mathbb Z/Q\mathbb Z$. The verifier finds this least rotation and checks the finite prefix for the last $b<B$ with $D_a(b+p)\ne D_a(b)$. One plus that index is the exact onset. If no such index exists, the onset is zero.
+
+\newpage
+\section{Using the result and relation to prior work}
+Let $(s,p)$ be a table entry and $b\ge s$. Write $t=s+((b-s)\bmod p)$. Then an arbitrarily large lookup reduces to a single entry of the first period:
+\[
+ F_a(b)=b+F_a(t)-t.
+\]
+For example $a=12$, $b=10^{12}+1$ gives $t=801$ and $F_{12}(t)=806$. The offset is 5. Thus $(12,10^{12}+1,10^{12}+6)$ loses with the pass unused. From $(12,10^{12}+1,10^{12}+7)$ the player to move can win by removing one stone from the largest heap. A negative offset in a full row also gives a losing triple. Its last two entries can be interchanged if the heaps are displayed in ascending order.
+
+Morrison, Friedman and Landsberg gave recursions and numerical studies of the geometry of the game \cite{mfl}. Low and Chan's atlas gives families for smallest heaps through 9 \cite{low}. Kolla studied the matching two-heap Grundy table and supplied a proof of row-wise additive periodicity \cite{kolla}. General mex periodicity results including Askgaard's Theorem 3 also apply by induction on the fixed heap \cite{askgaard}. These results distinguish the existence of a period from its numerical value and its earliest starting index.
+
+The computational essay \emph{Three heaps and a pass} records period 160 for $a=10,11$ and reports that no period up to 256 passed its test for $a=12,13,14$ through $b=1{,}040$ \cite{essay}. For $a=12$, that window contains 372 terms starting at 669, fewer than three full periods of length 160. The result here supplies the missing exact periods, their onsets, and rows through 38. The broader problem of a uniform formula for arbitrary heap sizes is identified by Larsson, Manabe and Miyadera \cite{larsson}.
+
+\smallskip\noindent\textbf{Acknowledgment.}
+The author used OpenAI Codex to develop the mathematics, software and text. This is an unrefereed research note.
+
+\small
+\begin{thebibliography}{9}\setlength{\itemsep}{1pt}\setlength{\parskip}{0pt}
+\bibitem{mfl} R. E. Morrison, E. J. Friedman and A. S. Landsberg. \href{https://doi.org/10.1063/1.3650234}{Combinatorial games with a pass: a dynamical systems approach}. \emph{Chaos} \textbf{21} (2011), 043108.
+\bibitem{low} R. M. Low and W. H. Chan. \href{https://math.colgate.edu/~integers/pg2/pg2.pdf}{An atlas of N- and P-positions in Nim with a pass}. \emph{Integers} \textbf{15} (2015), G2.
+\bibitem{hirsch} E. Hirsch. \href{https://arxiv.org/abs/2010.10643}{Investigations of impartial games with a pass}, arXiv:2010.10643 (2020), pp.~7--8.
+\bibitem{kolla} A. Kolla. \href{https://community.wolfram.com/t/wsc21-nim-with-a-pass-a-computational-analysis/18532}{Nim with a pass: a computational analysis}. Wolfram Community and \href{https://www.wolframcloud.com/obj/6982ba04-dc90-4ccd-a4a2-04b628cc2083}{associated notebook} (2021).
+\bibitem{askgaard} J. Askgaard. \href{https://math.colgate.edu/~integers/vg3/vg3.pdf}{On the additive period length of the Sprague--Grundy function of certain Nim-like games}. \emph{Integers} \textbf{21} (2021), G3.
+\bibitem{essay} \href{https://www.combinatorial-game-theory.com/essays/three-heaps-and-a-pass/}{Three heaps and a pass}. Combinatorial Game Theory, Figs.~6--7, accessed 30 November 2026.
+\bibitem{larsson} U. Larsson, H. Manabe and R. Miyadera. \href{https://arxiv.org/abs/2605.14321}{A subtraction Nim with a pass}, arXiv:2605.14321 (2026).
+\end{thebibliography}
+\end{document}

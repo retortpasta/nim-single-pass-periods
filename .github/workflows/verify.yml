@@ -1,0 +1,40 @@
+name: Certify the losing positions
+on: [push, pull_request, workflow_dispatch]
+permissions:
+  contents: read
+jobs:
+  certificate:
+    name: Exact periods and losing-partner lookup
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@d23441a48e516b6c34aea4fa41551a30e30af803 # v6
+      - run: python3 -B -O verify.py
+      - name: Discover the periods for heaps 2 and 12 without the stored table
+        run: |
+          python3 -B -O discover.py 2 | grep -F "onset 9, least period 4"
+          python3 -B -O discover.py 12 --partner 1000000000000 | grep -F "losing third heap: 999999999994"
+      - name: Check the trillion-stone example and the pass move
+        run: |
+          test "$(python3 -B play.py 12 1000000000001 1000000000006)" = "P: the player to move loses under optimal play."
+          python3 -B play.py 12 1000000000001 1000000000007 | grep -F 'reduce 1000000000007 to 1000000000006'
+          python3 -B play.py 1 2 3 | grep -F 'N: pass.'
+  crosscheck:
+    name: Independent matching and direct game-tree check
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@d23441a48e516b6c34aea4fa41551a30e30af803 # v6
+      - run: python3 -B crosscheck/check.py
+  lean:
+    name: Lean proof of the period certificate
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@d23441a48e516b6c34aea4fa41551a30e30af803 # v6
+      - uses: leanprover/lean-action@ba3fdfe5c4476c925da13bf11a005ddb47e47aee # v1
+        with:
+          lake-package-directory: lean
+          auto-config: "false"
+          build: "true"
+          use-github-cache: "false"
+      - name: Inspect theorem dependencies
+        working-directory: lean
+        run: lake env lean Audit.lean

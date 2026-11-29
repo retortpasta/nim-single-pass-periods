@@ -1,0 +1,5 @@
+name = "passMex"
+defaultTargets = ["PassMex"]
+
+[[lean_lib]]
+name = "PassMex"

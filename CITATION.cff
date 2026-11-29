@@ -1,0 +1,15 @@
+cff-version: 1.2.0
+message: "Please cite this research note when using the certificates, software, or period tables."
+type: software
+title: "Exact losing-partner periods in three-heap Nim with one pass"
+authors:
+  - family-names: Saito
+    given-names: Yusuke
+date-released: 2026-11-30
+repository-code: "https://github.com/retortpasta/nim-single-pass-periods"
+abstract: >-
+  Exact least periods and earliest onsets of the losing partner in three-heap
+  Nim with one shared nonterminal pass for fixed heaps from zero through 38.
+  Finite certificates determine play for arbitrarily large other heaps.
+license: [MIT, CC-BY-4.0]
+keywords: [combinatorial game theory, Nim, impartial games, additive periodicity, mex]
